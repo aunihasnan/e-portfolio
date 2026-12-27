@@ -5,7 +5,7 @@
   <meta content="width=device-width, initial-scale=1" name="viewport"/>
   <meta content="#8e2458" name="theme-color"/>
   <title>
-   A213605_Auni_Norizal_Project2
+   FocusBloom | Auni’s e-Portfolio
   </title>
   <style>
    :root {
@@ -383,6 +383,202 @@
         margin-top: 45px;
       }
     }
+
+
+    /* Refined layout: consistent spacing, sizing and gentle motion. */
+    :root {
+      --pink: #d95791;
+      --deep: #8e2458;
+      --soft: #fff0f6;
+      --line: #efd0de;
+      --ink: #302631;
+      --muted: #746875;
+      --white: #ffffff;
+      --shadow: 0 10px 28px rgba(105, 37, 72, 0.075);
+      --shadow-hover: 0 16px 36px rgba(105, 37, 72, 0.13);
+      --content-width: 1080px;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 8% 8%, rgba(217, 87, 145, .07), transparent 24rem),
+        radial-gradient(circle at 94% 35%, rgba(142, 36, 88, .045), transparent 27rem),
+        #fff8fb;
+    }
+
+    nav, main { max-width: var(--content-width); }
+
+    nav { min-height: 68px; }
+
+    .brand {
+      font-size: 1.02rem;
+      letter-spacing: -.02em;
+      white-space: nowrap;
+    }
+
+    .links { align-items: center; gap: 5px; }
+    .links a {
+      padding: 7px 11px;
+      border-radius: 999px;
+      transition: color .2s ease, background .2s ease, transform .2s ease;
+    }
+    .links a:hover {
+      color: var(--deep);
+      background: var(--soft);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    main { padding-top: 38px; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 340px;
+      padding: clamp(28px, 5vw, 54px);
+      border-radius: 26px;
+      background: linear-gradient(125deg, #fff 0%, #fff5f9 58%, #fce7f0 100%);
+    }
+    .hero::after {
+      content: "✿";
+      position: absolute;
+      right: 31%;
+      bottom: -54px;
+      color: rgba(217, 87, 145, .075);
+      font-size: clamp(9rem, 20vw, 17rem);
+      line-height: 1;
+      pointer-events: none;
+      animation: petal-drift 8s ease-in-out infinite;
+    }
+    .hero > div, .hero .profile { position: relative; z-index: 1; }
+
+    h1 { letter-spacing: -.045em; }
+    h2 { letter-spacing: -.025em; }
+    .eyebrow { letter-spacing: .16em; }
+
+    section { margin-top: 64px; scroll-margin-top: 90px; }
+    .head { margin-bottom: 22px; }
+    .head h2 { margin-top: 5px; }
+    .head .intro { margin-top: 10px; }
+
+    .card, .profile {
+      border-color: rgba(239, 208, 222, .95);
+      border-radius: 19px;
+      box-shadow: var(--shadow);
+    }
+    .card {
+      min-width: 0;
+      transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: #e7b5cb;
+    }
+    .grid { align-items: stretch; }
+    .grid > .card, .grid > article { height: 100%; }
+    #about .two { gap: 20px; }
+    #about .two > .card { width: 100%; }
+
+    .tag {
+      padding: 5px 12px;
+      letter-spacing: .015em;
+    }
+    .btn {
+      padding: 9px 15px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(112, 32, 68, .16);
+    }
+    .btn.alt { border-color: var(--line); }
+
+    .screenshot-gallery {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+      align-items: stretch;
+      gap: 16px;
+    }
+    .screenshot-item {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      padding: 11px;
+      border-color: #f0d8e2;
+      border-radius: 15px;
+      background: linear-gradient(180deg, #fff 0%, #fff9fc 100%);
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+    .screenshot-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 9px 22px rgba(105, 37, 72, .09);
+    }
+    .screenshot-item img {
+      height: 265px;
+      max-height: 265px;
+      padding: 7px;
+      object-fit: contain;
+      background: #fff1f7;
+    }
+    .screenshot-item figcaption { flex: 1; }
+    .screenshot-item figcaption strong { line-height: 1.4; }
+
+    .video {
+      margin: 17px 0;
+      border-radius: 15px;
+      box-shadow: 0 5px 16px rgba(105, 37, 72, .07);
+    }
+    .skills span {
+      border-radius: 999px;
+      padding: 8px 13px;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .skills span:hover { background: #ffe3ef; transform: translateY(-2px); }
+    .note, .section-note { line-height: 1.6; }
+    footer { margin-top: 35px; }
+
+    /* Elements reveal softly as the reader scrolls. */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1);
+    }
+    .js .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    @keyframes petal-drift {
+      0%, 100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(-12px) rotate(5deg); }
+    }
+
+    @media (max-width: 740px) {
+      nav { align-items: center; gap: 10px; }
+      .brand { white-space: normal; }
+      .links { width: 100%; gap: 3px; }
+      .links a { padding: 6px 9px; font-size: .84rem; }
+      .hero { min-height: auto; }
+      .hero::after { right: 4%; bottom: -35px; }
+      .screenshot-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .screenshot-item img { height: 230px; max-height: 230px; }
+    }
+    @media (max-width: 480px) {
+      .screenshot-gallery { grid-template-columns: 1fr; }
+      .screenshot-item img { height: 290px; max-height: 290px; }
+      .profile { padding: 20px; }
+      .links { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
+      .links a { flex: 0 0 auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+
   </style>
  </head>
  <body>
@@ -392,7 +588,7 @@
   <header>
    <nav>
     <a class="brand" href="#home">
-     A213605_Auni_Norizal_Project2
+     FocusBloom | Auni’s e-Portfolio
     </a>
     <div class="links">
      <a href="#home">
@@ -463,7 +659,7 @@
        <b>
         Course:
        </b>
-       TTTM2213
+       TM2213
       </div>
       <div>
        <b>
@@ -521,12 +717,11 @@
         <img src="lab5-database-inspector.png" alt="Room Database Inspector showing completed sessions table" loading="lazy">
         <figcaption><strong>Figure 5: Room Local Persistence</strong>Android Studio Database Inspector shows records in the completed_sessions table, providing evidence that completed sessions are stored locally.</figcaption>
        </figure>
+       <figure class="screenshot-item">
+        <img src="project2-gps-location.png" alt="FocusBloom Session Summary showing completed sessions with retrieved GPS location" loading="lazy">
+        <figcaption><strong>Figure 6: GPS Location Integration</strong>The Session Summary displays completed focus sessions with a retrieved location address, demonstrating that location information is associated with completed sessions and displayed in the app.</figcaption>
+       </figure>
       </div>
-
-<figure class="screenshot-item">
-  <img src="project2-gps-location.png" alt="FocusBloom Session Summary showing completed sessions with retrieved GPS location" loading="lazy">
-  <figcaption><strong>Figure 6: GPS Location Integration</strong>The Session Summary displays completed focus sessions with a retrieved location address, demonstrating that location information is associated with completed sessions and displayed in the app.</figcaption>
-</figure>
 
       <p class="section-note"><b>Sensor integration:</b> FocusBloom uses the device's GPS/location service to obtain location information and associate it with a completed focus session. The GPS demonstration and implementation are included in the Project 2 VSR.</p>
 
@@ -535,7 +730,7 @@
       </div>
       <a class="btn alt" href="https://youtu.be/RHLwo8eHMh8?si=SlW2SxtqQc6CK_cQ" rel="noopener" target="_blank">Open Project 2 VSR</a>
       <p class="project-links">
-       <a class="btn" href="https://github.com/aunihasnan/A213605_Auni_Norizal_Project2" rel="noopener" target="_blank">View Project 2 GitHub Repository</a>
+       <a class="btn" href="https://github.com/aunihasnan/FocusBloom | Auni’s e-Portfolio" rel="noopener" target="_blank">View Project 2 GitHub Repository</a>
       </p>
       <p class="note">Project 2 source code and setup information are available in the GitHub repository.</p>
      </article>
@@ -803,7 +998,7 @@
        <iframe allowfullscreen="" loading="lazy" src="https://www.youtube.com/embed/RHLwo8eHMh8" title="Project 2 FocusBloom VSR"></iframe>
       </div>
       <p class="project-links">
-       <a class="btn" href="https://github.com/aunihasnan/A213605_Auni_Norizal_Project2" rel="noopener" target="_blank">View Project 2 on GitHub</a>
+       <a class="btn" href="https://github.com/aunihasnan/FocusBloom | Auni’s e-Portfolio" rel="noopener" target="_blank">View Project 2 on GitHub</a>
        <a class="btn alt" href="https://youtu.be/RHLwo8eHMh8?si=SlW2SxtqQc6CK_cQ" rel="noopener" target="_blank">Open Project 2 VSR</a>
       </p>
       <p class="note">Project 2 source code and setup information are available in the GitHub repository.</p>
@@ -943,5 +1138,23 @@
    <br/>
    &copy; 2026 &middot; Mobile Application Programming e-Portfolio
   </footer>
+  <script>
+    document.documentElement.classList.add('js');
+    const revealItems = document.querySelectorAll('.hero, .head, .card, .profile');
+    revealItems.forEach((item) => item.classList.add('reveal'));
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+      revealItems.forEach((item) => observer.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add('is-visible'));
+    }
+  </script>
  </body>
 </html>
