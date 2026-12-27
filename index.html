@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="#8e2458" name="theme-color"/>
+  <title>
+   A213605_Auni_Norizal_Project2
+  </title>
+  <style>
+   :root {
+      --pink: #d95791;
+      --deep: #8e2458;
+      --soft: #fff0f6;
+      --line: #f1c9da;
+      --ink: #302631;
+      --muted: #746875;
+      --white: #ffffff;
+      --shadow: 0 12px 35px rgba(105, 37, 72, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      margin: 0;
+      background: #fff8fb;
+      color: var(--ink);
+      font: 16px/1.65 "Segoe UI", Arial, sans-serif;
+    }
+
+    a {
+      color: var(--deep);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--pink);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 10;
+      padding: 8px 12px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .skip-link:focus {
+      left: 8px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 13px 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .brand {
+      color: var(--deep);
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .links a {
+      color: #5d4b59;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 22px 65px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.5fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+      padding: 48px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: linear-gradient(135deg, #ffffff, var(--soft));
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      color: var(--deep);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 12px 0;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      line-height: 1.12;
+    }
+
+    h1 span {
+      color: var(--deep);
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.9rem;
+      line-height: 1.25;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+    }
+
+    p {
+      margin: 9px 0;
+      color: var(--muted);
+    }
+
+    .profile,
+    .card {
+      padding: 23px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      box-shadow: var(--shadow);
+    }
+
+    .profile {
+      text-align: center;
+    }
+
+    .profile-photo {
+      display: block;
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 14px;
+      border: 4px solid var(--white);
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center;
+      box-shadow: 0 4px 15px rgba(150, 35, 90, 0.15);
+    }
+
+    .profile strong {
+      display: block;
+    }
+
+    .meta {
+      margin-top: 15px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    section {
+      margin-top: 58px;
+    }
+
+    .head {
+      margin-bottom: 20px;
+    }
+
+    .intro {
+      max-width: 750px;
+    }
+
+    .grid,
+    .two {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    /* Keep the About section cards stacked: Introduction first, Project 2 below. */
+    #about .two {
+      grid-template-columns: 1fr;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: var(--soft);
+      color: var(--deep);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .btn {
+      display: inline-block;
+      margin: 8px 7px 0 0;
+      padding: 8px 14px;
+      border-radius: 9px;
+      background: var(--deep);
+      color: var(--white);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .btn:hover {
+      background: #702044;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .btn.alt {
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--deep);
+    }
+
+    .btn.alt:hover {
+      background: var(--soft);
+    }
+
+    .video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      margin: 13px 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--soft);
+    }
+
+    .video iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .placeholder {
+      display: grid;
+      width: 100%;
+      height: 100%;
+      padding: 18px;
+      place-items: center;
+      color: var(--deep);
+      text-align: center;
+    }
+
+    .sdg {
+      border-left: 5px solid var(--pink);
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .skills span {
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--soft);
+      color: #70415a;
+      font-size: 0.9rem;
+    }
+
+    .note {
+      padding: 11px;
+      border: 1px dashed var(--line);
+      border-radius: 9px;
+      background: #fff8fb;
+      font-size: 0.85rem;
+    }
+
+    footer {
+      padding: 25px;
+      border-top: 1px solid var(--line);
+      background: var(--white);
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+
+    .screenshot-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin: 18px 0 22px;
+    }
+    .screenshot-item {
+      margin: 0;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #fff9fc;
+    }
+    .screenshot-item img {
+      display: block;
+      width: 100%;
+      max-height: 520px;
+      object-fit: contain;
+      object-position: top center;
+      border-radius: 8px;
+      background: #f8edf2;
+    }
+    .screenshot-item figcaption {
+      padding: 9px 2px 2px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+    .screenshot-item figcaption strong {
+      display: block;
+      color: var(--deep);
+      margin-bottom: 3px;
+    }
+    .section-note {
+      margin: 12px 0 0;
+      padding: 12px 14px;
+      border-left: 4px solid var(--pink);
+      border-radius: 8px;
+      background: var(--soft);
+      color: #654b5c;
+      font-size: 0.88rem;
+    }
+    .project-links { margin-top: 12px; }
+
+    @media (max-width: 740px) {
+      nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .hero,
+      .grid,
+      .two {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 28px 22px;
+      }
+
+      main {
+        padding: 20px 14px 50px;
+      }
+
+      section {
+        margin-top: 45px;
+      }
+    }
+  </style>
+ </head>
+ <body>
+  <a class="skip-link" href="#main-content">
+   Skip to content
+  </a>
+  <header>
+   <nav>
+    <a class="brand" href="#home">
+     A213605_Auni_Norizal_Project2
+    </a>
+    <div class="links">
+     <a href="#home">
+      Home
+     </a>
+     <a href="#labs">
+      Labs
+     </a>
+     <a href="#projects">
+      Projects
+     </a>
+     <a href="#reflection">
+      Reflection
+     </a>
+     <a href="#skills">
+      Skills
+     </a>
+     <a href="#resources">
+      Resources
+     </a>
+    </div>
+   </nav>
+  </header>
+  <main id="main-content">
+   <section class="hero" id="home" style="margin-top:0">
+    <div>
+     <div class="eyebrow">
+      Mobile Application Programming &middot; 2026
+     </div>
+     <h1>
+      Hello, I'm
+      <span>
+       Auni Fatinah.
+      </span>
+     </h1>
+     <p>
+      Welcome to my e-Portfolio. This page brings together my work and learning progress throughout the Mobile Application Programming course, from the early interface labs to the development of FocusBloom.
+     </p>
+     <a class="btn" href="#projects">
+      Explore my projects
+     </a>
+     <a class="btn alt" href="#labs">
+      View lab work
+     </a>
+    </div>
+    <aside class="profile">
+     <img alt="Profile photo of Auni Fatinah" class="profile-photo" decoding="async" loading="eager" src="auni-profile.jpg"/>
+     <strong>
+      Auni Fatinah Binti Nor Hasnan
+     </strong>
+     <small>
+      Bachelor of Computer Science
+     </small>
+     <div class="meta">
+      <div>
+       <b>
+        Matric No.:
+       </b>
+        A213605
+      </div>
+      <div>
+       <b>
+        Instructor:
+       </b>
+       Norizal
+      </div>
+      <div>
+       <b>
+        Course:
+       </b>
+       TTTM2213
+      </div>
+      <div>
+       <b>
+        SDG:
+       </b>
+       4 &mdash; Quality Education
+      </div>
+     </div>
+    </aside>
+   </section>
+   <section id="about">
+    <div class="head">
+     <div class="eyebrow">
+      Profile
+     </div>
+     <h2>
+      About this portfolio
+     </h2>
+    </div>
+    <div class="two">
+     <article class="card">
+      <h3>
+       Introduction
+      </h3>
+      <p>
+       I am a Computer Science student. This portfolio records the practical work I completed in Mobile Application Programming and the skills I developed while learning Android app development.
+      </p>
+     </article>
+     <article class="card">
+      <span class="tag">Project 2</span>
+      <h3>FocusBloom &mdash; Advanced version</h3>
+      <p><b>Problem:</b> Students need more than a timer to organise study tasks, track progress and stay motivated.</p>
+      <p><b>Solution:</b> The upgraded FocusBloom combines local data storage, cloud-based community sharing, motivational quotes retrieved from an external API and location features when a focus session is completed.</p>
+      <p><b>Lessons learned:</b> This project helped me practise integrating Room Database, Firebase Firestore, Retrofit and GPS location services into one Android application. I also learned to test data flow across devices and verify that information was stored locally and remotely.</p>
+
+      <h4>Project 2 feature evidence</h4>
+      <div class="screenshot-gallery" aria-label="Project 2 feature screenshots">
+       <figure class="screenshot-item">
+        <img src="project2-api-quote-a.png" alt="Daily Motivation screen showing a quote retrieved from the API" loading="lazy">
+        <figcaption><strong>Figure 1: Daily Motivation – API Response</strong>The Daily Motivation screen displays a motivational quote and its author retrieved through the ZenQuotes REST API.</figcaption>
+       </figure>
+       <figure class="screenshot-item">
+        <img src="project2-api-quote-b.png" alt="Daily Motivation screen showing a different quote after refresh" loading="lazy">
+        <figcaption><strong>Figure 2: Refreshing the API Content</strong>A different quote appears after selecting “Get Another Quote”, demonstrating that the screen can display changing API content.</figcaption>
+       </figure>
+       <figure class="screenshot-item">
+        <img src="project2-community-garden-emulators.png" alt="Community Garden running on two Android emulators" loading="lazy">
+        <figcaption><strong>Figure 3: Community Garden on Two Emulators</strong>The Community Garden screen displays shared achievements and study-time information, demonstrating the cloud-sharing feature across test devices.</figcaption>
+       </figure>
+       <figure class="screenshot-item">
+        <img src="project2-firestore-console.png" alt="Firebase Firestore achievements collection and document fields" loading="lazy">
+        <figcaption><strong>Figure 4: Firebase Firestore Data</strong>The Firestore console shows the achievements collection and stored fields such as user name, message, study minutes and timestamp.</figcaption>
+       </figure>
+       <figure class="screenshot-item">
+        <img src="lab5-database-inspector.png" alt="Room Database Inspector showing completed sessions table" loading="lazy">
+        <figcaption><strong>Figure 5: Room Local Persistence</strong>Android Studio Database Inspector shows records in the completed_sessions table, providing evidence that completed sessions are stored locally.</figcaption>
+       </figure>
+      </div>
+
+<figure class="screenshot-item">
+  <img src="project2-gps-location.png" alt="FocusBloom Session Summary showing completed sessions with retrieved GPS location" loading="lazy">
+  <figcaption><strong>Project 2 Figure: GPS Location Integration</strong>The Session Summary displays completed focus sessions with a retrieved location address, demonstrating that location information is associated with completed sessions and displayed in the app.</figcaption>
+</figure>
+
+      <p class="section-note"><b>Sensor integration:</b> FocusBloom uses the device's GPS/location service to obtain location information and associate it with a completed focus session. The GPS demonstration and implementation are included in the Project 2 VSR.</p>
+
+      <div class="video">
+       <iframe allowfullscreen="" loading="lazy" src="https://www.youtube.com/embed/RHLwo8eHMh8" title="Project 2 FocusBloom VSR"></iframe>
+      </div>
+      <a class="btn alt" href="https://youtu.be/RHLwo8eHMh8?si=SlW2SxtqQc6CK_cQ" rel="noopener" target="_blank">Open Project 2 VSR</a>
+      <p class="project-links">
+       <a class="btn" href="https://github.com/aunihasnan/A213605_Auni_Norizal_Project2" rel="noopener" target="_blank">View Project 2 GitHub Repository</a>
+      </p>
+      <p class="note">Project 2 source code and setup information are available in the GitHub repository.</p>
+     </article>
+    </div>
+    <article class="card sdg" style="margin-top:18px">
+     <span class="tag">
+      SDG 4 &middot; Quality Education
+     </span>
+     <h3 style="margin-top:12px">
+      Why I chose this SDG
+     </h3>
+     <p>
+      I chose SDG 4 because education should be accessible, supportive and engaging. FocusBloom relates to this goal by helping students organise their study activities, build focus habits and stay motivated while learning.
+     </p>
+    </article>
+   </section>
+   <section id="labs">
+    <div class="head">
+     <div class="eyebrow">
+      Coursework
+     </div>
+     <h2>
+      Laboratory work
+     </h2>
+     <p class="intro">
+      The following labs show my progress through the main concepts covered in the course.
+     </p>
+    </div>
+    <div class="grid">
+     <article class="card">
+      <span class="tag">
+       Lab 1 &middot; UI
+      </span>
+      <h3>
+       Building the user interface
+      </h3>
+      <p>
+       This lab introduced the basics of creating an interface with Jetpack Compose. I practised arranging UI components and applying styling to make a screen clear and consistent.
+      </p>
+      <div class="screenshot-gallery" aria-label="Lab screenshots">
+<figure class="screenshot-item"><img src="lab1-home.png" alt="Figure 1: Initial Application Interface" loading="lazy"><figcaption><strong>Figure 1: Initial Application Interface</strong>The FocusBloom Home Screen showing the Pomodoro timer, plant illustration, session title field, focus duration and Start Focus button.</figcaption></figure>
+<figure class="screenshot-item"><img src="lab1-dropdown.png" alt="Figure 2: Dropdown Menu and Tag Selection" loading="lazy"><figcaption><strong>Figure 2: Dropdown Menu and Tag Selection</strong>The category dropdown showing available study tags and the options to add or manage tags.</figcaption></figure>
+</div>
+<div class="video">
+       <iframe allowfullscreen="" loading="lazy" src="https://www.youtube.com/embed/fGK1UQ-KvCU" title="Lab 1 UI video">
+       </iframe>
+      </div>
+      <p>
+       <b>
+        Reflection:
+       </b>
+       I learned how the layout and appearance of an app affect the way users understand and use it. It gave me a starting point for designing my own application screens.
+      </p>
+      <a class="btn alt" href="https://youtu.be/fGK1UQ-KvCU" rel="noopener" target="_blank">
+       Open video
+      </a>
+     </article>
+     <article class="card">
+      <span class="tag">
+       Lab 2 &middot; Interaction
+      </span>
+      <h3>
+       Adding user interaction
+      </h3>
+      <p>
+       This lab focused on making interface elements respond to user actions and understanding how interaction and state work in an application.
+      </p>
+      <div class="screenshot-gallery" aria-label="Lab screenshots">
+<figure class="screenshot-item"><img src="lab2-validation.png" alt="Figure 1: Input Validation" loading="lazy"><figcaption><strong>Figure 1: Input Validation</strong>A validation message appears when the user attempts to start a focus session without entering a session title.</figcaption></figure>
+<figure class="screenshot-item"><img src="lab2-active-session.png" alt="Figure 2: Active Focus Session" loading="lazy"><figcaption><strong>Figure 2: Active Focus Session</strong>The countdown timer starts, the status message updates and the button changes to Cancel Session.</figcaption></figure>
+<figure class="screenshot-item"><img src="lab2-cancel-confirmation.png" alt="Figure 3: Cancel Session Confirmation" loading="lazy"><figcaption><strong>Figure 3: Cancel Session Confirmation</strong>A confirmation dialog lets the user keep focusing or confirm cancellation of the active session.</figcaption></figure>
+</div>
+<div class="video">
+       <iframe allowfullscreen="" loading="lazy" src="https://www.youtube.com/embed/yaoQndF5eXY" title="Lab 2 Interaction video">
+       </iframe>
+      </div>
+      <p>
+       <b>
+        Reflection:
+       </b>
+       I learned that an interface should do more than display information. It should respond properly to what users tap or enter.
+      </p>
+      <a class="btn alt" href="https://youtu.be/yaoQndF5eXY" rel="noopener" target="_blank">
+       Open video
+      </a>
+     </article>
+     <article class="card">
+      <span class="tag">
+       Lab 3 &middot; Material Design
+      </span>
+      <h3>
+       Applying Material Design
+      </h3>
+      <p>
+       This lab explored Material Design components and styling to create a more consistent and familiar user experience.
+      </p>
+      <div class="screenshot-gallery" aria-label="Lab screenshots">
+<figure class="screenshot-item"><img src="lab3-about-cards.png" alt="Figure 1: Custom Theme and Card Layout" loading="lazy"><figcaption><strong>Figure 1: Custom Theme and Card Layout</strong>The About screen demonstrates the pink colour palette, typography hierarchy, rounded shapes and separate FAQ cards.</figcaption></figure>
+</div>
+
+<div class="screenshot-gallery" aria-label="Additional Lab 3 evidence">
+  <figure class="screenshot-item">
+    <img src="lab3-sprout-animation.png" alt="FocusBloom sprout animation during an active focus session" loading="lazy">
+    <figcaption><strong>Figure 2: Sprout Animation During a Focus Session</strong>The sprout illustration is shown during an active countdown. Its gentle pulsing or expanding-and-contracting movement is demonstrated in the Project video; this still image captures one moment of that animation.</figcaption>
+  </figure>
+  <figure class="screenshot-item">
+    <img src="lab3-cancel-confirmation.png" alt="Cancel focus session confirmation dialog" loading="lazy">
+    <figcaption><strong>Figure 3: Material Design Confirmation Dialog</strong>A confirmation dialog appears when the user chooses to cancel an active focus session, offering options to continue focusing or confirm cancellation.</figcaption>
+  </figure>
+</div>
+
+<p class="section-note">Evidence shown: custom colour theme, typography, rounded shapes, FAQ Card layouts, the sprout's pulsing animation during an active focus session, and a confirmation dialog. The still image captures one moment of the sprout animation; its movement should be demonstrated in the video.</p>
+<div class="video">
+       <iframe allowfullscreen="" loading="lazy" src="https://www.youtube.com/embed/2KEz6hjjE2o" title="Lab 3 Material Design video">
+       </iframe>
+      </div>
+      <p>
+       <b>
+        Reflection:
+       </b>
+       I became more aware of visual consistency and how components can make an application easier to navigate and understand.
+      </p>
+      <a class="btn alt" href="https://youtu.be/2KEz6hjjE2o" rel="noopener" target="_blank">
+       Open video
+      </a>
+     </article>
+     <article class="card">
+      <span class="tag">
+       Lab 4 &middot; Navigation
+      </span>
+      <h3>
+       Moving between screens
+      </h3>
+      <p>
+       This lab introduced navigation between different screens and organising routes within a multi-screen application.
+      </p>
+      <div class="screenshot-gallery" aria-label="Lab screenshots">
+<figure class="screenshot-item"><img src="lab4-study-planner.png" alt="Figure 1: Study Planner Screen" loading="lazy"><figcaption><strong>Figure 1: Study Planner Screen</strong>The form allows users to enter a task title, subject, priority and deadline.</figcaption></figure>
+<figure class="screenshot-item"><img src="lab4-study-tasks.png" alt="Figure 2: My Study Tasks Screen" loading="lazy"><figcaption><strong>Figure 2: My Study Tasks Screen</strong>The task list displays the entered task details, including subject, priority, deadline and status.</figcaption></figure>
+<figure class="screenshot-item"><img src="lab4-home-navigation.png" alt="Figure 3: Home Screen" loading="lazy"><figcaption><strong>Figure 3: Home Screen</strong>The Home Screen is shown as the return destination after navigating from the task section.</figcaption></figure>
+</div>
+<div class="video">
+       <iframe allowfullscreen="" loading="lazy" src="https://www.youtube.com/embed/688aL6ZsMfM" title="Lab 4 Navigation video">
+       </iframe>
+      </div>
+      <p>
+       <b>
+        Reflection:
+       </b>
+       I learned how navigation connects the different parts of an app. Planning the flow between screens helps make an application easier to use.
+      </p>
+      <a class="btn alt" href="https://youtu.be/688aL6ZsMfM" rel="noopener" target="_blank">
+       Open video
+      </a>
+     </article>
+     <article class="card">
+      <span class="tag">
+       Lab 5 &middot; Room Database
+      </span>
+      <h3>
+       Storing data locally
+      </h3>
+      <p>
+       This lab introduced Room Database and the use of entities, DAOs and database components to store information on a device.
+      </p>
+      <div class="screenshot-gallery" aria-label="Lab screenshots">
+<figure class="screenshot-item"><img src="lab5-session-summary.png" alt="Figure 1: Session Summary" loading="lazy"><figcaption><strong>Figure 1: Session Summary</strong>Displays completed sessions, total focus time and details of individual completed sessions.</figcaption></figure>
+<figure class="screenshot-item"><img src="lab5-study-tasks.png" alt="Figure 2: My Study Tasks" loading="lazy"><figcaption><strong>Figure 2: My Study Tasks</strong>Displays stored study task information, including subject, priority, deadline and progress status.</figcaption></figure>
+<figure class="screenshot-item"><img src="lab5-database-inspector.png" alt="Figure 3: Room Database Inspector" loading="lazy"><figcaption><strong>Figure 3: Room Database Inspector</strong>Android Studio Database Inspector shows the FocusBloom database and its completed_sessions and study_tasks tables with stored records.</figcaption></figure>
+</div>
+<div class="video">
+       <iframe allowfullscreen="" loading="lazy" src="https://www.youtube.com/embed/-FUtcoDZhm8" title="Lab 5 Room Database video">
+       </iframe>
+      </div>
+      <p>
+       <b>
+        Reflection:
+       </b>
+       I learned how an application can keep data available locally. This became useful when developing FocusBloom features that retain tasks and completed sessions.
+      </p>
+      <a class="btn alt" href="https://youtu.be/-FUtcoDZhm8" rel="noopener" target="_blank">
+       Open video
+      </a>
+     </article>
+    </div>
+   </section>
+   <section id="projects">
+    <div class="head">
+     <div class="eyebrow">
+      Application development
+     </div>
+     <h2>
+      Project submissions
+     </h2>
+     <p class="intro">
+      FocusBloom developed from an initial study timer concept into a more complete study productivity application.
+     </p>
+    </div>
+    <div class="grid">
+     <article class="card">
+      <span class="tag">
+       Project 1
+      </span>
+      <h3>
+       FocusBloom &mdash; Initial version
+      </h3>
+      <p>
+       <b>
+        Problem:
+       </b>
+       Students may find it difficult to stay focused and maintain a consistent study routine.
+      </p>
+      <p>
+       <b>
+        Solution:
+       </b>
+       The initial FocusBloom concept used a Pomodoro timer and a flower-growing idea to make study sessions more engaging.
+      </p>
+      <p>
+       <b>
+        Lessons learned:
+       </b>
+       I gained experience creating an Android interface with Kotlin and Jetpack Compose, and learned to organise the basic structure and features of an app.
+      </p>
+      <div class="video">
+       <iframe allowfullscreen="" loading="lazy" src="https://www.youtube.com/embed/G0IiKF7sOFs" title="Project 1 FocusBloom VSR">
+       </iframe>
+      </div>
+      <a class="btn alt" href="https://youtu.be/G0IiKF7sOFs" rel="noopener" target="_blank">
+       Open Project 1 VSR
+      </a>
+      <p class="note">
+       The Project 1 source code is available through the GitHub repository. A Google Drive copy is also provided as a backup.
+      </p>
+      <p class="project-links">
+       <a class="btn" href="https://github.com/aunihasnan/A213605_Auni_Norizal_Project1" rel="noopener" target="_blank">View Project 1 on GitHub</a>
+       <a class="btn alt" href="https://drive.google.com/drive/folders/1P4d2QZCd3Vcj8txz2W99B9ZhEuLvgbkf?usp=drive_link" rel="noopener" target="_blank">Open Project 1 Google Drive</a>
+      </p>
+     </article>
+     <article class="card">
+      <span class="tag">
+       Project 2
+      </span>
+      <h3>
+       FocusBloom &mdash; Advanced version
+      </h3>
+      <p>
+       <b>
+        Problem:
+       </b>
+       Students need more than a timer to organise study tasks, track progress and stay motivated.
+      </p>
+      <p>
+       <b>
+        Solution:
+       </b>
+       The upgraded FocusBloom adds local data storage, cloud sharing, motivational quotes from an API and location features when a focus session is completed.
+      </p>
+      <p>
+       <b>
+        Lessons learned:
+       </b>
+       This project helped me practise integrating Room Database, Firebase Firestore, Retrofit and GPS location services into one Android application.
+      </p>
+      <div class="video">
+       <iframe allowfullscreen="" loading="lazy" src="https://www.youtube.com/embed/RHLwo8eHMh8" title="Project 2 FocusBloom VSR"></iframe>
+      </div>
+      <p class="project-links">
+       <a class="btn" href="https://github.com/aunihasnan/A213605_Auni_Norizal_Project2" rel="noopener" target="_blank">View Project 2 on GitHub</a>
+       <a class="btn alt" href="https://youtu.be/RHLwo8eHMh8?si=SlW2SxtqQc6CK_cQ" rel="noopener" target="_blank">Open Project 2 VSR</a>
+      </p>
+      <p class="note">Project 2 source code and setup information are available in the GitHub repository.</p>
+     </article>
+    </div>
+   </section>
+   <section id="reflection">
+    <div class="head">
+     <div class="eyebrow">
+      Looking back
+     </div>
+     <h2>
+      Reflection &amp; learning journey
+     </h2>
+    </div>
+    <article class="card">
+     <p>
+      Throughout this course, I gradually became more familiar with Android application development. The laboratory sessions helped me understand the basics of interface design, interaction, Material Design, navigation and local data storage. When developing FocusBloom, I had the opportunity to bring these concepts together and explore more advanced features such as Firebase, API integration and GPS.
+     </p>
+     <p>
+      There were challenges along the way, especially when connecting different components and making sure they worked together. Working through these issues helped me become more patient and more confident in reading code, testing features and solving problems. Overall, this course gave me a better understanding of the process of developing a mobile application from its initial design to a more complete product.
+     </p>
+    </article>
+   </section>
+   <section id="skills">
+    <div class="head">
+     <div class="eyebrow">
+      Technical development
+     </div>
+     <h2>
+      Skills &amp; technology
+     </h2>
+     <p class="intro">
+      Tools and concepts I worked with during the course.
+     </p>
+    </div>
+    <article class="card">
+     <div class="skills">
+      <span>
+       Kotlin
+      </span>
+      <span>
+       Jetpack Compose
+      </span>
+      <span>
+       Android Studio
+      </span>
+      <span>
+       Room Database
+      </span>
+      <span>
+       Firebase Firestore
+      </span>
+      <span>
+       Retrofit
+      </span>
+      <span>
+       REST API
+      </span>
+      <span>
+       GPS / Location Services
+      </span>
+      <span>
+       GitHub
+      </span>
+      <span>
+       UI Design
+      </span>
+      <span>
+       Navigation
+      </span>
+      <span>
+       Debugging
+      </span>
+     </div>
+    </article>
+   </section>
+   <section id="resources">
+    <div class="head">
+     <div class="eyebrow">
+      References
+     </div>
+     <h2>
+      Resources &amp; acknowledgement
+     </h2>
+    </div>
+    <div class="grid">
+     <article class="card">
+      <h3>
+       APIs, libraries &amp; tools
+      </h3>
+      <ul>
+       <li>
+        <a href="https://developer.android.com/jetpack/compose" rel="noopener" target="_blank">
+         Jetpack Compose documentation
+        </a>
+       </li>
+       <li>
+        <a href="https://developer.android.com/training/data-storage/room" rel="noopener" target="_blank">
+         Room Database documentation
+        </a>
+       </li>
+       <li>
+        <a href="https://firebase.google.com/docs/firestore" rel="noopener" target="_blank">
+         Firebase Firestore documentation
+        </a>
+       </li>
+       <li>
+        <a href="https://square.github.io/retrofit/" rel="noopener" target="_blank">
+         Retrofit documentation
+        </a>
+       </li>
+       <li>
+        <a href="https://zenquotes.io/" rel="noopener" target="_blank">
+         ZenQuotes API
+        </a>
+       </li>
+      </ul>
+     </article>
+     <article class="card">
+      <h3>
+       AI assistance acknowledgement
+      </h3>
+      <p>
+       AI tools were used as learning support during the development process, including help with understanding programming concepts, troubleshooting errors and improving written explanations. The application implementation and final project decisions were reviewed and carried out as part of my coursework.
+      </p>
+     </article>
+    </div>
+   </section>
+  </main>
+  <footer>
+   <b>
+    Auni Fatinah Binti Nor Hasnan
+   </b>
+   <br/>
+   Matric No. A213605 &middot; Bachelor of Computer Science &middot; TM2213
+   <br/>
+   &copy; 2026 &middot; Mobile Application Programming e-Portfolio
+  </footer>
+ </body>
+</html>
